@@ -1,6 +1,6 @@
 # 10 — GUÍA PRÁCTICA DE REDACCIÓN para el agente de nuevos autos resolutivos
 
-**Versión 1.0 (2026-12-13).** Destinatario: agente que redactará autos resolutivos de la Unidad Judicial de Familia,
+**Versión 1.1 (2026-12-13; se añade la capa F3-A de caracterización de casos, §I).** Destinatario: agente que redactará autos resolutivos de la Unidad Judicial de Familia,
 Mujer, Niñez y Adolescencia (cantón Ibarra, jueza Beatriz B.) a partir de los datos que proporcione la usuaria.
 Base: análisis de los 1.099 autos del repositorio ADJ-CORPUS (Fase 3). Los modelos a reproducir son los consolidados
 entre mediados de 2025 y 2026 (§9). Antes de redactar, leer el ejemplar maestro citado en cada tipo.
@@ -211,3 +211,20 @@ COGEP 334/335; A1: I/II/III con COIP 586/587 transcritos, bloque 2.13 de medidas
   cuál variación es la más actual.
 - Las tres fuentes borradas (AUTO-000657, 000673, 000760) no afectan los modelos: sus materias están cubiertas por otros
   ejemplares.
+
+## I. Capa de caracterización de casos y precedentes (ampliación F3-A)
+
+Antes del árbol de decisión (§B), el agente debe **caracterizar el expediente** con la ficha de
+`CARACTERIZACION/17_GUIA_CARACTERIZACION_EXPEDIENTES.md` y compararlo con la matriz de variantes y
+precedentes de la misma carpeta:
+
+1. Variables que distinguen casos por materia: `CARACTERIZACION/11_CATALOGO_VARIABLES.md`.
+2. Combinación del caso nueva vs. combinaciones observadas: `CARACTERIZACION/12_MATRIZ_VARIANTES.md`
+   (+ `EVIDENCIA/combinaciones_resumen.csv`).
+3. Qué modifica cada variable (modelo/bloque/dato/fundamento): `CARACTERIZACION/13_MAPA_EFECTOS.md`.
+4. Precedente maestro y de respaldo por variante: `CARACTERIZACION/14_MATRIZ_PRECEDENTES.md`.
+5. Cómo decidir equivalencia y componer precedentes parciales cuando no hay coincidencia exacta
+   (niveles A–D): `CARACTERIZACION/15_CRITERIOS_COMPARACION.md` y `16_CASOS_SIN_EQUIVALENCIA.md`.
+
+Regla añadida a §A.1: la composición de bloques es **intra-familia** y siempre se parte de UN maestro;
+la propuesta debe indicar nivel de equivalencia, maestro usado y bloques incorporados con su fuente.
