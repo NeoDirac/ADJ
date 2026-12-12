@@ -68,3 +68,33 @@ creación local de Windows corroborada con carpeta de sesión (111), carpeta «e
 **Conclusión operacional:** el modelo «actual» no es uno solo: cada familia tiene su plantilla consolidada desde mediados de
 2025–2026, documentada en `05`–`07`, consolidada en `09_PRACTICAS_ACTUALES.md` y operacionalizada para el redactor en
 `10_GUIA_REDACCION.md`. La lista de lo que NO debe reproducirse está en `08_PATRONES_OBSOLETOS.md`.
+
+## Ampliación F3-A — Caracterización de casos, variables y variantes (2026-12-13)
+
+Sobre el texto real de los 1.099 autos se identificaron las variables que distinguen un caso de otro
+por materia, las combinaciones realmente observadas y los efectos de cada variable sobre la estructura
+del auto. Resultados en `CARACTERIZACION/`:
+
+1. **Catálogo de variables por materia** (`11`): 52 variables detectables por texto (comparecencia y
+   actitud, número de hijos y edades, PEPA, cónyuge, estudios, discapacidad, fallecimiento, allanamiento,
+   fórmula 137, causal de divorcio, etc.), cada una con marca textual, frecuencia y autos fuente.
+2. **Matriz de variantes** (`12`): ~20 combinaciones recurrentes explican el 80 % del corpus; el resto
+   son ocasionales o excepcionales (p. ej. 6 extinciones por fallecimiento, 2 extinciones negadas por
+   discapacidad, 1 apremio negado, 5 fijaciones a cónyuge, 6 fijaciones a titular con discapacidad).
+   Las combinaciones hipotéticas se listan aparte, sin mezclarlas con las observadas.
+3. **Mapa de efectos** (`13`): distingue lo superficial (datos sustituibles) de lo estructural
+   (bloques que se añaden, eliminan o sustituyen: allanamiento, rebeldía, hijos, pensión ya fijada,
+   escucha reservada, allanamiento de domicilio, embargo…).
+4. **Matriz de precedentes** (`14`): maestro y respaldo por variante, con la razón de utilidad de cada
+   auto y precauciones de datación.
+5. **Criterios de comparación** (`15`): factores determinantes vs. secundarios y niveles de equivalencia
+   A (directo) / B (adaptación de bloques) / C (composición de precedentes parciales) / D (sin
+   precedente), sin puntuación arbitraria, con el procedimiento paso a paso para el futuro agente.
+6. **Casos sin equivalencia** (`16`): combinaciones raras documentadas y su abordaje bloque a bloque.
+7. **Guía de caracterización de expedientes** (`17`): ficha de entrada por materia (campos obligatorios
+   y condicionales) que el futuro agente debería recibir para caracterizar el caso.
+8. **Evidencia trazable:** `CARACTERIZACION/EVIDENCIA/variables_por_auto.csv` (1.099 filas) y
+   `combinaciones_resumen.csv`.
+
+No se construyó el agente ADJ, ni código, ni prompts: la ampliación produce la estructura de conocimiento
+y los criterios de razonamiento que lo fundamentarán. Detectores y sus límites declarados en `11` §Límites.

@@ -18,6 +18,7 @@ judicatura de Ibarra (Unidad Judicial de Familia, Mujer, Niñez y Adolescencia; 
 | `08_PATRONES_OBSOLETOS.md` | Listado consolidado de patrones que NO deben reproducirse, con su reemplazo actual y evidencia documental. |
 | `09_PRACTICAS_ACTUALES.md` | Prácticas consolidadas desde mediados de 2025 y 2026 (qué SÍ hacer). |
 | `10_GUIA_REDACCION.md` | **Guía práctica para el agente redactor** de nuevos autos resolutivos: árbol de decisión, esqueletos por tipo de auto, terminología permitida/prohibida y lista de verificación. |
+| `CARACTERIZACION/` | **Ampliación F3-A (2026-12-13): caracterización de casos.** Catálogo de variables por materia (`11`), matriz de variantes (`12`), mapa de efectos (`13`), matriz de precedentes (`14`), criterios de comparación y composición (`15`), casos sin equivalencia exacta (`16`) y guía de caracterización de expedientes (`17`), con `EVIDENCIA/` (variables por auto y combinaciones). |
 | `EVIDENCIA/` | `fechado_fase3.csv` (datación trazable de cada auto), `resumen_datacion_f3.csv` y las tablas de frecuencias por periodo (CSV). |
 
 ## Cómo se usa en GitHub
