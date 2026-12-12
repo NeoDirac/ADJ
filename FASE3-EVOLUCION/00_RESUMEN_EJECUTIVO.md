@@ -93,8 +93,8 @@ del auto. Resultados en `CARACTERIZACION/`:
 6. **Casos sin equivalencia** (`16`): combinaciones raras documentadas y su abordaje bloque a bloque.
 7. **Guía de caracterización de expedientes** (`17`): ficha de entrada por materia (campos obligatorios
    y condicionales) que el futuro agente debería recibir para caracterizar el caso.
-8. **Evidencia trazable:** `CARACTERIZACION/EVIDENCIA/variables_por_auto.csv` (1.099 filas) y
-   `combinaciones_resumen.csv`.
+8. **Evidencia trazable:** los seis CSV por familia operativa de `CARACTERIZACION/EVIDENCIA/`
+   (1.099 filas) y `combinaciones_resumen.csv`.
 
 No se construyó el agente ADJ, ni código, ni prompts: la ampliación produce la estructura de conocimiento
 y los criterios de razonamiento que lo fundamentarán. Detectores y sus límites declarados en `11` §Límites.
