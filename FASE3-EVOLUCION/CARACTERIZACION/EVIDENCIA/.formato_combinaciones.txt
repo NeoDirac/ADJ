@@ -1,0 +1,1 @@
+# formato: familia;combinacion;n_autos;ejemplares_recientes. Fuente: texto real de AUTOS_RESOLUTIVOS (detección v3, ver 11_CATALOGO_VARIABLES.md §Límites).
