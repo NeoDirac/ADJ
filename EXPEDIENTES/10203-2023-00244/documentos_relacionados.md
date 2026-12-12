@@ -1,0 +1,3 @@
+# Documentos relacionados — 10203-2023-00244
+
+- AUTO-001062 — 10203-2023-00244 DECLARACION JUDICIAL DE PATERNIDAD .docx — Resoluciones/entregados 2024/2307

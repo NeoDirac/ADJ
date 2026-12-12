@@ -1,0 +1,26 @@
+{
+ "generated": "2026-12-12",
+ "total": 1109,
+ "converted": 1099,
+ "fase2": {
+  "generado": "2026-12-13",
+  "analizados": 1099,
+  "fecha_redaccion_explicita": 379,
+  "anio_estimado_carpeta": 415,
+  "sin_fecha": 305,
+  "materia_confirmada": 1092,
+  "tipo_resolucion": 1001,
+  "anio_redaccion_final_por_fuente": {
+   "sin_datar": 191,
+   "texto_literal": 379,
+   "regla_apertura_usuario": 282,
+   "carpeta_entrega": 247
+  },
+  "drive": {
+   "modified_snapshot": 1099,
+   "evento_2025-03-07": 542,
+   "evento_2026-02-09": 31,
+   "created": "2026-12-11 (preparación del árbol; sin valor de datación)"
+  }
+ }
+}

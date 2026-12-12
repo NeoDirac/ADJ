@@ -1,0 +1,3 @@
+# Documentos relacionados — 10203-2023-02042
+
+- AUTO-000030 — SENTENCIA ACEPTANDO 10203-2023-02042 — Resoluciones
