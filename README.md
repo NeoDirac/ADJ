@@ -22,6 +22,13 @@ ADJ-CORPUS/
 │   │   indice_expedientes.md, indice_fundamentos.md, resumen_estadistico.md
 │   ├── reporte_fechas_drive.md      ← F2.1: qué guarda Drive y cómo se data el corpus
 │   └── fase2_extracciones.json      ← consolidado crudo de la extracción
+├── FASE3-EVOLUCION/                 ← FASE 3: análisis histórico de modelos de redacción (2023–2026)
+│   ├── 00_RESUMEN_EJECUTIVO.md … 10_GUIA_REDACCION.md, README.md, EVIDENCIA/
+│   └── CARACTERIZACION/            ← F3-A (ampliación): caracterización de casos
+│       ├── 11_CATALOGO_VARIABLES.md · 12_MATRIZ_VARIANTES.md · 13_MAPA_EFECTOS.md
+│       ├── 14_MATRIZ_PRECEDENTES.md · 15_CRITERIOS_COMPARACION.md
+│       ├── 16_CASOS_SIN_EQUIVALENCIA.md · 17_GUIA_CARACTERIZACION_EXPEDIENTES.md
+│       └── EVIDENCIA/               ← variables_por_auto.csv (1.099 autos) · combinaciones_resumen.csv
 ├── EXPEDIENTES/<número de proceso>/
 │   ├── expediente.md                ← documentos del proceso, fechas, partes, unidad judicial
 │   └── documentos_relacionados.md  ← lista con rutas de Drive de cada auto
@@ -39,11 +46,6 @@ ADJ-CORPUS/
     ├── metodologia_de_analisis_fase2.md
 ```
 
-
-
-
-
-
 ## Estado FINAL de la entrega (Fase 1 completa)
 
 - **Documentos inventariados:** 1109 (autos resolutivos: 1102; auxiliares/temporales: 7).
@@ -53,7 +55,7 @@ ADJ-CORPUS/
 - **Lotes completados:** lote 1, lote 2, lote 3, lote 4, lote 5, lote 6, lote 7, lote 8, lote 9, lote 10, lote 11, lote 12, lote 13, lote 14, lote 15, lote 16, lote 17 (17 lotes acumulativos y reanudables entre sesiones).
 - **Expedientes con carpeta propia:** 855 (agrupación exclusivamente por número de proceso).
 - **Duplicados exactos (MD5):** 49 grupos; todas las copias se conservan y quedan referenciadas.
-- **Última actualización:** 2026-12-13 (Fase 2 ampliada con la capa F2.1 de fechas de Drive).
+- **Última actualización:** 2026-12-13 (Fase 3 completa + ampliación F3-A de caracterización de casos).
 
 La conversión es **fiel**: el texto se transcribe íntegro del original (títulos, numeraciones,
 VISTOS/PRIMERO/SEGUNDO…, POR LO TANTO), sin resúmenes ni correcciones. Cada `AUTO-XXXXXX.md`
@@ -108,6 +110,25 @@ de datación) y el `modifiedTime` (snapshot Fase 1) refleja eventos de copia (20
 «entregados» 247 · sin datación 191 → **908/1099 autos con año de redacción**. Evidencias y
 recomendaciones en `ANALISIS/reporte_fechas_drive.md` y `METADATOS/drive_fechas.json`.
 
+## Estado de la FASE 3 — análisis histórico y caracterización (2026-12-13)
+
+La Fase 3 dató 928 autos (84 %) con su jerarquía de datación y documentó la evolución 2023–2026 de
+los modelos de redacción: estructura global, terminología, fundamentación, familias (alimentos,
+divorcios, visitas y otras), patrones obsoletos, prácticas actuales y **guía de redacción** para el
+futuro agente. Resultado completo en `FASE3-EVOLUCION/`.
+
+**Ampliación F3-A — caracterización de casos, variables y variantes (misma fecha).** Sobre el texto
+real de los 1099 autos: catálogo de 52 variables por materia con marca textual y autos fuente
+(`11`), matriz de combinaciones observadas (~20 recurrentes explican el 80 % del corpus; ocasionales
+y excepcionales separadas; hipotéticas marcadas aparte, `12`), mapa de efectos de cada variable
+(modelo/bloque/dato/fundamento, `13`), matriz de precedentes por variante con maestro y respaldo
+(`14`), criterios de comparación y composición con niveles de equivalencia A–D (`15`), casos sin
+equivalencia exacta y su abordaje por precedentes parciales (`16`) y guía de caracterización de
+expedientes para la entrada del futuro agente (`17`). Evidencia trazable por auto:
+`FASE3-EVOLUCION/CARACTERIZACION/EVIDENCIA/variables_por_auto.csv` (1.099 filas) y
+`combinaciones_resumen.csv`. **No se construyó el agente ADJ ni código: esta fase produce la
+estructura de conocimiento que lo fundamentará.**
+
 ## Reanudación y mantenimiento (siguientes fases)
 
 La Fase 1 (digitalización y conversión) está **completa**. Para auditoría o re-procesos:
@@ -119,3 +140,5 @@ La Fase 1 (digitalización y conversión) está **completa**. Para auditoría o 
    `scripts/finalize_expedientes.py` → `scripts/update_readme.py` → `scripts/sync_and_zip.sh`.
 3. Los originales de Drive nunca se modifican ni eliminan; el corpus es una copia derivada.
 4. La Fase 2 (análisis jurídico) parte de `METADATOS/`, `EXPEDIENTES/` y `INVENTARIO/`.
+5. La Fase 3 y su ampliación F3-A parte de `AUTOS_RESOLUTIVOS/` + `INVENTARIO/inventario_general.csv`
+   (materia, tipo de resolución y datación F3 por auto).
