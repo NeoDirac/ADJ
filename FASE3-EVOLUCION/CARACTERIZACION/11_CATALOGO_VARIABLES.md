@@ -2,7 +2,7 @@
 
 **Versión 1.0 (2026-12-13).** Ampliación de la Fase 3: variables que distinguen un caso de otro,
 derivadas del texto real de los 1.099 autos (`AUTOS_RESOLUTIVOS/`), no de listas genéricas.
-Evidencia trazable: `EVIDENCIA/variables_por_auto.csv` (una fila por auto) y
+Evidencia trazable: `EVIDENCIA/variables_*.csv` (una fila por auto, seis archivos por familia operativa) y
 `EVIDENCIA/combinaciones_resumen.csv` (frecuencia de cada combinación observada).
 
 Convenciones: «n=X» = autos en que la variable fue detectada en el texto (detección por patrones,
@@ -129,7 +129,7 @@ Nupcias inminentes: 34; menor con edad citada: 33; curador especial insinuado co
    citan edades por hijo la cifra puede quedar subestimada (bucket «0h» de fijación, 27 autos: beneficiario adulto o edad
    no citada).
 2. **Causal de divorcio:** se detecta por «artículo 110 numeral N» en el cuerpo; en 22 autos antiguos no aparece y se
-   recurre al nombre original del archivo (fallback documentado en `variables_por_auto.csv`, columna `causal`).
+   recurre al nombre original del archivo (fallback documentado en los CSV de `EVIDENCIA/`, columna `causal`).
 3. **Frases citadas vs. circunstancia:** los detectores excluyen citas normativas y doctrinales («no se encuentra
    estudiando» dentro del rito, certificado CONADIS negativo «no consta inscrita», «sin embargo»/«embargo», ley de
    violencia en el oficio final del apremio). La exclusión se verificó leyendo contextos; puede quedar un residuo mínimo.

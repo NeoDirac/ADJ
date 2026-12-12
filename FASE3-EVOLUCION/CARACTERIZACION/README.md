@@ -21,7 +21,7 @@ precedentes comparables y decidirá entre adaptar un modelo o construir por comp
 | `15_CRITERIOS_COMPARACION.md` | Procedimiento de comparación para el futuro agente: factores determinantes vs. secundarios, niveles de equivalencia A–D, composición de precedentes parciales. |
 | `16_CASOS_SIN_EQUIVALENCIA.md` | Combinaciones poco frecuentes documentadas y cómo abordarlas con precedentes parciales (bloque a bloque). |
 | `17_GUIA_CARACTERIZACION_EXPEDIENTES.md` | Estructura de información que debería recibir el agente para caracterizar un expediente (ficha por materia con campos obligatorios/condicionales). |
-| `EVIDENCIA/variables_por_auto.csv` | Detección de las 52 variables por cada uno de los 1.099 autos (texto real, con familia operativa y causal). |
+| `EVIDENCIA/variables_*.csv` | Detección de las 52 variables por cada uno de los 1.099 autos, en seis archivos por familia operativa (fijación, apremio/incumplimiento, extinción, divorcio, incidentes, otras). |
 | `EVIDENCIA/combinaciones_resumen.csv` | Cada combinación observada con nº de autos y ejemplares recientes. |
 
 ## Método
