@@ -9,6 +9,11 @@ aproximadamente dos años de una unidad judicial de familia, Ecuador). Fase 1 de
 ```text
 ADJ-CORPUS/
 ├── README.md                        ← este archivo
+├── PROMPT_MAESTRO_CONTINUIDAD.md    ← contexto completo del proyecto para agentes sucesores
+├── PROMPT_MAESTRO_ADJ_ZAI.md        ← F4: prompt maestro del agente operativo ADJ en sesiones de IA
+├── PROTOCOLO_DE_TRABAJO_POR_EXPEDIENTE.md      ← F4: flujo operativo (ZIP de fotos → autos borradores)
+├── PROTOCOLO_DE_INTERACCION_CON_EL_USUARIO.md  ← F4: compuertas de confirmación y correcciones
+├── PROTOCOLO_DE_ENTREGA.md          ← F4: estándares de los DOCX finales y del informe de entrega
 ├── INVENTARIO/
 │   ├── inventario_general.csv       ← inventario completo con estado de cada documento
 │   ├── inventario_general.md       ← mismo inventario en tabla
@@ -29,13 +34,19 @@ ADJ-CORPUS/
 │       ├── 14_MATRIZ_PRECEDENTES.md · 15_CRITERIOS_COMPARACION.md
 │       ├── 16_CASOS_SIN_EQUIVALENCIA.md · 17_GUIA_CARACTERIZACION_EXPEDIENTES.md
 │       └── EVIDENCIA/               ← variables_por_auto.csv (1.099 autos) · combinaciones_resumen.csv
+├── FASE4-RAZONAMIENTO/              ← FASE 4: sistema de razonamiento del agente ADJ
+│   ├── README.md · 01_ARQUITECTURA_RAZONAMIENTO.md (flujo E0–E9)
+│   ├── 02_CARACTERIZACION · 03_BUSQUEDA_PRECEDENTES · 04_COMPARACION_EQUIVALENCIA
+│   ├── 05_ADAPTACION_COMPOSICION · 06_REDACCION · 07_VERIFICACION
+│   ├── 08_SEPARACION_PRACTICA_NORMATIVA · 09_ACTUALIZACION_CONTROLADA
+│   ├── 10_PRUEBAS_RAZONAMIENTO (25 pruebas) · REGISTRO_CASOS.md
 ├── EXPEDIENTES/<número de proceso>/
 │   ├── expediente.md                ← documentos del proceso, fechas, partes, unidad judicial
 │   └── documentos_relacionados.md  ← lista con rutas de Drive de cada auto
 ├── METADATOS/
 │   ├── documentos.json              ← resumen
 │   ├── documentos_completos.json    ← metadatos de todos los documentos
-│   ├── expedientes.json             ← agrupación por número de proceso
+│   ├── expedientes.json              ← agrupación por número de proceso
 │   ├── relaciones.json              ← documento ↔ expediente ↔ Drive
 │   └── drive_fechas.json            ← F2.1: fechas de Drive por documento (snapshot + eventos de copia)
 ├── REVISION/
@@ -55,7 +66,7 @@ ADJ-CORPUS/
 - **Lotes completados:** lote 1, lote 2, lote 3, lote 4, lote 5, lote 6, lote 7, lote 8, lote 9, lote 10, lote 11, lote 12, lote 13, lote 14, lote 15, lote 16, lote 17 (17 lotes acumulativos y reanudables entre sesiones).
 - **Expedientes con carpeta propia:** 855 (agrupación exclusivamente por número de proceso).
 - **Duplicados exactos (MD5):** 49 grupos; todas las copias se conservan y quedan referenciadas.
-- **Última actualización:** 2026-12-13 (Fase 3 completa + ampliación F3-A de caracterización de casos).
+- **Última actualización:** 2026-12-13 (Fase 4 completa: sistema de razonamiento + recursos operativos para el agente).
 
 La conversión es **fiel**: el texto se transcribe íntegro del original (títulos, numeraciones,
 VISTOS/PRIMERO/SEGUNDO…, POR LO TANTO), sin resúmenes ni correcciones. Cada `AUTO-XXXXXX.md`
@@ -129,6 +140,26 @@ expedientes para la entrada del futuro agente (`17`). Evidencia trazable por aut
 `combinaciones_resumen.csv`. **No se construyó el agente ADJ ni código: esta fase produce la
 estructura de conocimiento que lo fundamentará.**
 
+## Estado de la FASE 4 — sistema de razonamiento del agente ADJ (2026-12-13)
+
+La Fase 4 construyó el **procedimiento de razonamiento** que transformará los datos de un
+expediente nuevo en un borrador de auto resolutivo, con flujo E0–E9 (recepción → caracterización →
+materia/variables → búsqueda de precedentes → comparación A/B/C/D → adaptación/composición →
+redacción → verificación → entrega/registro), artefactos de trabajo por etapa, compuertas de
+avance/detención y mecanismo anti-invención («puerta única de datos»). Resultado completo en
+`FASE4-RAZONAMIENTO/` (11 documentos + plantilla de registro de casos).
+
+Junto con esa carpeta se entregaron en la raíz los **recursos operativos para agente de IA**
+(`PROMPT_MAESTRO_ADJ_ZAI.md`, `PROTOCOLO_DE_TRABAJO_POR_EXPEDIENTE.md`,
+`PROTOCOLO_DE_INTERACCION_CON_EL_USUARIO.md`, `PROTOCOLO_DE_ENTREGA.md`): permiten operar ADJ
+desde una sesión de agente de IA con acceso a este repositorio — recepción de fotografías del
+expediente, extracción sin suposiciones, confirmación con la usuaria, razonamiento conforme a
+Fase 4 y entrega de los borradores en DOCX.
+
+**Todavía no existe el agente funcional, código, automatizaciones ni interfaz** (Fase 5): lo
+construido hasta aquí es la estructura de conocimiento y el procedimiento; los recursos raíz
+permiten además operarlo manualmente desde una sesión de IA.
+
 ## Reanudación y mantenimiento (siguientes fases)
 
 La Fase 1 (digitalización y conversión) está **completa**. Para auditoría o re-procesos:
@@ -139,6 +170,10 @@ La Fase 1 (digitalización y conversión) está **completa**. Para auditoría o 
    `adj_work/originals/` → `scripts/convert_files.py` → `scripts/refresh_lote.py` →
    `scripts/finalize_expedientes.py` → `scripts/update_readme.py` → `scripts/sync_and_zip.sh`.
 3. Los originales de Drive nunca se modifican ni eliminan; el corpus es una copia derivada.
-4. La Fase 2 (análisis jurídico) parte de `METADATOS/`, `EXPEDIENTES/` y `INVENTARIO/`.
+4. La Fase 2 (análisis jurídico) parte de `METADATOS/`, `EXPEDIENTES/` e `INVENTARIO/`.
 5. La Fase 3 y su ampliación F3-A parte de `AUTOS_RESOLUTIVOS/` + `INVENTARIO/inventario_general.csv`
    (materia, tipo de resolución y datación F3 por auto).
+6. **Punto de partida de la Fase 5:** implementar el agente funcional que ejecute el procedimiento de
+   `FASE4-RAZONAMIENTO/` (validándolo primero con `FASE4-RAZONAMIENTO/10_PRUEBAS_RAZONAMIENTO.md`).
+   El contexto operativo completo está en `PROMPT_MAESTRO_CONTINUIDAD.md`; la forma manual de operar
+   ADJ desde una sesión de IA, en `PROMPT_MAESTRO_ADJ_ZAI.md` y sus tres protocolos.

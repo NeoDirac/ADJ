@@ -1,10 +1,10 @@
 # PROMPT MAESTRO DE CONTINUIDAD — PROYECTO ADJ
 
 > **Qué es este archivo.** Contexto completo del proyecto ADJ, redactado por el agente que ejecutó la
-> digitalización, el análisis documental y la caracterización (Fase 1, Fase 2 + F2.1, Fase 3 y
-> ampliación F3-A). Sirve para que **cualquier agente nuevo continúe el proyecto sin pérdida de
-> contexto**: al terminar de leerlo, el estado del trabajo debe quedar claro como si lo hubiera
-> realizado uno mismo.
+> digitalización, el análisis documental, la caracterización (Fase 1, Fase 2 + F2.1, Fase 3 y
+> ampliación F3-A) y el sistema de razonamiento (Fase 4). Sirve para que **cualquier agente nuevo
+> continúe el proyecto sin pérdida de contexto**: al terminar de leerlo, el estado del trabajo debe
+> quedar claro como si lo hubiera realizado uno mismo.
 >
 > **Cómo usarlo.** (1) Lee este archivo completo. (2) Verifica el estado del repo
 > (`git log --oneline` y el árbol de archivos). (3) Recorre el orden de lectura del §11.
@@ -12,7 +12,8 @@
 > «checa este repo, continuaremos el proyecto con lo que te diré a continuación».
 > (5) Respeta las reglas del §3 sin excepción.
 >
-> Última actualización: 2026-12-13 (zona Ecuador, UTC-5). Idioma de trabajo: **español**.
+> Última actualización: 2026-12-13 (zona Ecuador, UTC-5), tras completar la Fase 4. Idioma de
+> trabajo: **español**.
 
 ---
 
@@ -20,8 +21,8 @@
 
 **ADJ (Asistente Documental Judicial)** — proyecto cuyo fin último es un asistente de redacción de
 autos resolutivos para la **Unidad Judicial de la Familia de Ibarra (Imbabura, Ecuador)**, código de
-jurisdicción **10203**. Lo construido hasta hoy NO es el asistente: es la **estructura de
-conocimiento** que lo fundamentará, extraída del trabajo real del despacho.
+jurisdicción **10203**. Lo construido hasta hoy NO es un software: es la **estructura de conocimiento**
+y el **procedimiento de razonamiento** que lo fundamentan, extraídos del trabajo real del despacho.
 
 - **Fuente del corpus:** carpeta **«Resoluciones»** de Google Drive — aproximadamente dos años de
   producción real de la unidad judicial.
@@ -30,8 +31,10 @@ conocimiento** que lo fundamentará, extraída del trabajo real del despacho.
   el campo `juez_texto` de la Fase 2 es null salvo mención literal). Confirmado también: estilo
   unificado de un único redactor en los 1099 autos.
 - **Usuario del proyecto:** GitHub **NeoDirac**. Zona horaria Ecuador (America/Guayaquil).
-- **Entregables históricos:** ZIP + GitHub (doble canal). Desde el estado actual, el repo es la
-  fuente canónica; el ZIP que el usuario conserva es redundante (su contenido ya está en commits).
+- **Entregables históricos:** ZIP + GitHub (doble canal). El repo es la fuente canónica; los ZIP que
+  el usuario conserva de fases pasadas son redundantes (su contenido ya está en commits).
+- **Capa operativa (Fase 4):** en la raíz del repo existen los recursos para operar ADJ manualmente
+  desde una sesión de agente de IA con acceso a GitHub (`PROMPT_MAESTRO_ADJ_ZAI.md` + 3 protocolos).
 
 ## 2. El corpus en números
 
@@ -74,6 +77,8 @@ cualquier continuación debe respetarlas.)*
 6. **Fidelidad de conversión total:** el texto original se transcribe íntegro; nunca se corrige ni
    se resume (incluso los typos de plantilla se conservan documentados, p. ej. «REUSMEN» en la
    plantilla de visitas).
+7. **Práctica del despacho ≠ norma vigente** (Fase 4 lo operacionaliza en
+   `FASE4-RAZONAMIENTO/08_SEPARACION_PRACTICA_NORMATIVA.md`): el corpus no es fuente de derecho.
 
 ## 4. Historial de fases (todo ejecutado y subido)
 
@@ -114,10 +119,10 @@ Sobre el texto real de los 1099 autos: **catálogo de 52 variables por materia**
 autos fuente (`11`); **matriz de variantes con solo combinaciones observadas** (~20 recurrentes
 explican el 80 % del corpus; ocasionales y excepcionales separadas; hipotéticas aparte, `12`);
 **mapa de efectos** de cada variable (superficial vs estructural, `13`); **matriz de precedentes**
-por variante con maestro y respaldo (`14`); **criterios de comparación** con niveles de
-equivalencia A (directo) / B (adaptación de bloques) / C (composición de precedentes parciales) /
-D (sin precedente), sin puntuación arbitraria (`15`); **casos sin equivalencia exacta** documentados
-con abordaje por bloques (`16`); **guía de caracterización de expedientes** — ficha de entrada por
+por variante con maestro y respaldo (`14`); **criterios de comparación** con niveles de equivalencia A
+(directo) / B (adaptación de bloques) / C (composición de precedentes parciales) / D (sin
+precedente), sin puntuación arbitraria (`15`); **casos sin equivalencia exacta** documentados con
+abordaje por bloques (`16`); **guía de caracterización de expedientes** — ficha de entrada por
 materia para el futuro agente (`17`). **Evidencia trazable:** seis CSV por familia operativa en
 `FASE3-EVOLUCION/CARACTERIZACION/EVIDENCIA/` (1099 filas en total) + `combinaciones_resumen.csv`
 + `.formato_combinaciones.txt` (formato).
@@ -126,8 +131,31 @@ Familias de los CSV de evidencia: fijación de alimentos (279) · extinción de 
 apremio/incumplimiento (207) · divorcio (152) · incidentes de rebaja/aumento (110) · otras familias
 (223: visitas, tutor/curador, patria potestad, tenencia, unión de hecho, archivo, etc.) = **1099**.
 
-**No se construyó el agente ADJ, ni código, ni prompts, ni interfaz** — deliberadamente. Esta fase
-produce la estructura de conocimiento y los criterios de razonamiento que lo fundamentarán.
+### Fase 4 — Sistema de razonamiento del agente ADJ (COMPLETA, 2026-12-13)
+Construyó el **procedimiento de razonamiento** para transformar los datos de un expediente nuevo en
+un borrador de auto resolutivo, sistematizando el procedimiento de trabajo de la usuaria
+(caracterizar → consultar el corpus → precedentes → adaptar o componer → redactar → verificar).
+Producto: `FASE4-RAZONAMIENTO/` — 11 documentos + plantilla de registro:
+
+- `01_ARQUITECTURA_RAZONAMIENTO.md`: flujo E0–E9 con artefactos AT-1…AT-10, compuertas de
+  avance/detención y «puerta única de datos» (todo elemento del borrador proviene de dato confirmado /
+  texto de precedente / cálculo reproducible / razonamiento nuevo declarado).
+- Protocolos `02`–`09`: caracterización (estados de campo), búsqueda de precedentes (algoritmo
+  B1–B9 contra el repo), comparación (regla determinista A/B/C/D con marcadores ESCASO/ÚNICO/
+  ANTIGUO/NO OBSERVADA), adaptación y composición (operaciones por bloque, intra-familia),
+  redacción (sobre el maestro abierto, recálculo, prohibiciones), verificación (2 pasadas, 12 ítems,
+  bloqueante vs. advertencia), separación práctica/normativa (fundamentos a verificar) y
+  actualización controlada (estados del caso, registro, propuestas).
+- `10_PRUEBAS_RAZONAMIENTO.md`: 25 pruebas con autos reales (18 verificadas en su cadena de
+  recuperación contra el repo; 7 diseñadas) — batería especial de divorcio 110.9 y pruebas de
+  fijación, extinción, incidentes, apremio y otras familias.
+- `REGISTRO_CASOS.md`: plantilla del registro para el aprendizaje controlado.
+- Raíz del repo (recursos operativos para agente de IA, ver §5): `PROMPT_MAESTRO_ADJ_ZAI.md` y sus
+  tres protocolos, que convierten la Fase 4 en instrucciones de sesión (ZIP de fotos → extracción →
+  confirmación → razonamiento → DOCX).
+
+**No se construyó el agente funcional, ni código, ni automatizaciones, ni interfaz** —
+deliberadamente: esa es la Fase 5.
 
 ## 5. Mapa del repositorio
 
@@ -136,6 +164,10 @@ ADJ/
 ├── README.md                          ← descripción maestra del corpus y estado por fase
 ├── PROMPT_MAESTRO_CONTINUIDAD.md      ← este archivo
 ├── 10_GUIA_REDACCION.md               ← puntero a la versión canónica (FASE3-EVOLUCION/10)
+├── PROMPT_MAESTRO_ADJ_ZAI.md          ← F4: prompt maestro del agente operativo (sesiones de IA)
+├── PROTOCOLO_DE_TRABAJO_POR_EXPEDIENTE.md       ← F4: flujo ZIP de fotos → autos borradores
+├── PROTOCOLO_DE_INTERACCION_CON_EL_USUARIO.md  ← F4: compuertas de confirmación y correcciones
+├── PROTOCOLO_DE_ENTREGA.md            ← F4: estándares DOCX/ZIP + informe de entrega
 ├── INVENTARIO/                         ← inventario_general.csv (+ .md), materias_identificadas.md,
 │                                         duplicados_y_versiones.md, documentos_pendientes.md
 ├── AUTOS_RESOLUTIVOS/                  ← AUTO-000001.md … AUTO-001099.md (texto íntegro + frontmatter)
@@ -143,6 +175,8 @@ ADJ/
 │                                         + reporte_fechas_drive.md + fase2_extracciones.json
 ├── FASE3-EVOLUCION/                    ← FASE 3: 00_RESUMEN_EJECUTIVO … 10_GUIA_REDACCION + README + EVIDENCIA/
 │   └── CARACTERIZACION/                ← F3-A: 11_CATALOGO_VARIABLES … 17_GUIA_CARACTERIZACION + README + EVIDENCIA/
+├── FASE4-RAZONAMIENTO/                 ← FASE 4: README + 01_ARQUITECTURA + protocolos 02–09
+│                                         + 10_PRUEBAS_RAZONAMIENTO + REGISTRO_CASOS.md
 ├── EXPEDIENTES/<número de proceso>/    ← 855 carpetas: expediente.md + documentos_relacionados.md
 ├── METADATOS/                          ← documentos.json, documentos_completos.json, expedientes.json,
 │                                         relaciones.json, drive_fechas.json
@@ -188,15 +222,18 @@ Nunca usar fechas de Drive/Windows como fecha de redacción (ver regla §3.2).
   00–10, CARACTERIZACION 11–17, evidencias CSV (ambas carpetas EVIDENCIA/), guía de redacción v1.1
   (copia raíz convertida en puntero), README raíz y de FASE3 actualizados, resumen ejecutivo con
   sección F3-A. Último: `8cf65a4`.
-- **Este archivo** es el commit final directo del agente (excepción acordada con el usuario).
-- Verificación realizada al redactar este documento: árbol del repo cotejado archivo por archivo
-  (entregables 11–17, seis CSV de evidencia por familia, `combinaciones_resumen.csv`,
-  `fechado_fase3.csv`, puntero raíz de la guía). **No falta nada por subir; el ZIP que conserva el
-  usuario es redundante y no debe volverse a subir.**
+- **Commit de continuidad** — `PROMPT_MAESTRO_CONTINUIDAD.md` (v1, excepción acordada al cerrar F3-A).
+- **Commits de la Fase 4 (2026-12-13)** — el agente subió directamente (excepción expresamente
+  autorizada por el usuario para los recursos operativos): `PROMPT_MAESTRO_ADJ_ZAI.md`,
+  `PROTOCOLO_DE_TRABAJO_POR_EXPEDIENTE.md`, `PROTOCOLO_DE_INTERACCION_CON_EL_USUARIO.md`,
+  `PROTOCOLO_DE_ENTREGA.md`, README raíz actualizado (sección Fase 4) y este archivo de continuidad.
+- **`FASE4-RAZONAMIENTO/` se entregó por ZIP al usuario** (modo de trabajo del §8) y la incorpora
+  él mismo: si al leer esto la carpeta no constara en el árbol, pedir al usuario su incorporación
+  antes de operar la Fase 5 (los recursos raíz la referencian).
 
 ## 8. MODO DE TRABAJO CON EL USUARIO DESDE AHORA (REGLA CRÍTICA)
 
-A partir de este punto, y por decisión del usuario:
+A partir del cierre de F3-A, y por decisión del usuario:
 
 1. **El agente NO hace commits directos** al repo (ni pushes): resultan lentos y consumen cuota de
    forma improductiva.
@@ -207,34 +244,46 @@ A partir de este punto, y por decisión del usuario:
    - **`.zip`** con la estructura de carpetas lista para descomprimir sobre la raíz del repo.
 3. El usuario confirma la aplicación y hace el commit desde GitHub Desktop.
 4. Idioma de comunicación: español. Zona horaria de referencia: America/Guayaquil (UTC-5).
-5. Única excepción ya consumida: este `PROMPT_MAESTRO_CONTINUIDAD.md` (commit directo permitido
-   expresamente para cerrar la etapa).
+5. **Excepciones ya consumidas** (commit directo autorizado puntualmente): el
+   `PROMPT_MAESTRO_CONTINUIDAD.md` original (cierre de F3-A) y los recursos operativos de la Fase 4
+   de la raíz (los 4 archivos Z.ai + README + continuidad actualizados, §7). Toda otra excepción
+   requiere autorización expresa nueva del usuario.
+6. Los ZIP que el agente entregue en `download/` de su sandbox **no** son respaldo canónico: el
+   repo manda.
 
-## 9. Lo que NO existe todavía (no confundir con lo entregado)
+## 9. Lo que existe y lo que NO existe (no confundir)
 
-- **No hay agente ADJ, ni código, ni colección de prompts, ni interfaz.** Nada fue construido y
-  así se acordó: primero la estructura de conocimiento (hecha), después el agente cuando el usuario
-  lo dirija.
-- No hay análisis adicional pendiente de las fases 1–3/F3-A: están completas.
-- No repitas análisis ya hechos (ver §4): continúa desde el estado actual, no re-proceses.
+**Existe (completo):** corpus digitalizado (F1), análisis documental y datación (F2/F2.1),
+evolución histórica y caracterización con matrices y precedentes (F3/F3-A), **sistema de
+razonamiento documental de Fase 4** (`FASE4-RAZONAMIENTO/`) y **recursos operativos para sesiones
+de agente de IA** (raíz: `PROMPT_MAESTRO_ADJ_ZAI.md` + 3 protocolos).
 
-## 10. La «pila operacional» de conocimiento lista para el futuro agente
+**NO existe todavía:** el agente funcional ADJ (software), código, automatizaciones, interfaz, o
+colección ejecutable de prompts. Nada de eso fue construido y así se acordó: la Fase 5 es la
+implementación del agente que **ejecutará** el procedimiento de Fase 4 (validándolo primero con
+`FASE4-RAZONAMIENTO/10_PRUEBAS_RAZONAMIENTO.md`).
 
-Para redactar un auto nuevo, el flujo previsto (documentado en los entregables) es:
+No hay análisis adicional pendiente de las fases 1–4: están completas. No repitas análisis ya hechos
+(ver §4): continúa desde el estado actual, no re-proceses.
 
-1. **Entrada del caso:** ficha de caracterización por materia de `17_GUIA_CARACTERIZACION_EXPEDIENTES.md`
-   (campos obligatorios y condicionales) → identificar variables con `11_CATALOGO_VARIABLES.md`.
-2. **Selección de precedentes:** matriz de precedentes `14` (maestro + respaldo por variante, con
-   precauciones de datación) y criterios `15` (factores determinantes vs secundarios; niveles de
-   equivalencia A–D).
-3. **Adaptación:** mapa de efectos `13` (qué cambia a nivel superficial vs estructural) + matriz de
-   variantes `12` (combinación observada más cercana).
-4. **Casos raros:** `16_CASOS_SIN_EQUIVALENCIA.md` (abordaje por precedentes parciales).
-5. **Redacción propiamente:** `10_GUIA_REDACCION.md` (v1.1) + `09_PRACTICAS_ACTUALES.md`
-   (plantilla consolidada por familia desde mediados de 2025–2026) + lista de lo que NO reproducir:
-   `08_PATRONES_OBSOLETOS.md`.
-6. Los seis CSV de `CARACTERIZACION/EVIDENCIA/` permiten localizar el auto fuente exacto por
-   familia y variables (columnas de marca textual por auto).
+## 10. La «pila operacional» de conocimiento (estado tras Fase 4)
+
+Para redactar un auto nuevo, el flujo previsto (documentado y ahora operacionalizado) es:
+
+1. **Entrada del caso:** extracción desde las fotografías del expediente
+   (`PROTOCOLO_DE_TRABAJO_POR_EXPEDIENTE.md`) → ficha de caracterización de
+   `17_GUIA_CARACTERIZACION_EXPEDIENTES.md` con estados de campo (`FASE4-RAZONAMIENTO/02`).
+2. **Selección de precedentes:** algoritmo B1–B9 de `FASE4-RAZONAMIENTO/03` (CSV de variables →
+   combinaciones → matriz `14`) con la apertura del maestro en `AUTOS_RESOLUTIVOS/`.
+3. **Comparación:** regla determinista de niveles A/B/C/D y marcadores (`FASE4-RAZONAMIENTO/04`,
+   sobre `15_CRITERIOS_COMPARACION.md`).
+4. **Adaptación:** plan por bloques con el mapa de efectos `13` y composición intra-familia
+   (`FASE4-RAZONAMIENTO/05`); casos raros con `16_CASOS_SIN_EQUIVALENCIA.md`.
+5. **Redacción:** sobre el maestro abierto, con `10_GUIA_REDACCION.md` (v1.1) + `09_PRACTICAS_ACTUALES.md`
+   y lo que NO reproducir: `08_PATRONES_OBSOLETOS.md` (`FASE4-RAZONAMIENTO/06`).
+6. **Verificación y entrega:** 12 ítems + bloqueante/advertencia (`FASE4-RAZONAMIENTO/07`),
+   fundamentos a verificar (`08`) y DOCX/ZIP + informe (`PROTOCOLO_DE_ENTREGA.md`).
+7. **Aprendizaje controlado:** registro y propuestas (`FASE4-RAZONAMIENTO/09` + `REGISTRO_CASOS.md`).
 
 ## 11. Orden de lectura recomendado para el agente sucesor
 
@@ -243,21 +292,27 @@ Para redactar un auto nuevo, el flujo previsto (documentado en los entregables) 
 3. `FASE3-EVOLUCION/00_RESUMEN_EJECUTIVO.md` — hallazgos y conclusión operacional.
 4. `FASE3-EVOLUCION/10_GUIA_REDACCION.md` — guía de redacción v1.1.
 5. `FASE3-EVOLUCION/CARACTERIZACION/README.md` → `11` → `12` → `13` → `14` → `15` → `16` → `17`.
-6. `DOCUMENTACION/estructura_del_corpus.md` y `convenciones_de_nombres.md`.
-7. Consulta puntual de datos: `INVENTARIO/inventario_general.csv`, índices de `ANALISIS/`, CSV de
+6. `FASE4-RAZONAMIENTO/README.md` → `01_ARQUITECTURA_RAZONAMIENTO.md` → protocolos `02`–`09`
+   (si la tarea es operar el asistente, añadir los recursos raíz:
+   `PROMPT_MAESTRO_ADJ_ZAI.md` y sus tres protocolos).
+7. `DOCUMENTACION/estructura_del_corpus.md` y `convenciones_de_nombres.md`.
+8. Consulta puntual de datos: `INVENTARIO/inventario_general.csv`, índices de `ANALISIS/`, CSV de
    ambas carpetas `EVIDENCIA/`.
 
 ## 12. Checklist del agente sucesor
 
 - [ ] Leí este archivo completo y las reglas del §3.
-- [ ] Verifiqué el estado del repo (`git log --oneline`; el árbol coincide con §5/§7).
-- [ ] Recorrí el orden de lectura del §11 (al menos 1–5).
-- [ ] Entiendo que el repositorio está COMPLETO hasta F3-A y que la siguiente fase la define el
-      usuario en su siguiente mensaje (p. ej.: construir el agente, la colección de prompts, la
-      interfaz, o cualquier otro encargo).
-- [ ] Entiendo el modo de trabajo del §8: sin commits directos; entrego archivos/patch/zip y el
-      usuario aplica.
+- [ ] Verifiqué el estado del repo (`git log --oneline`; el árbol coincide con §5/§7; `FASE4-RAZONAMIENTO/`
+      está incorporada — si no, pedirla al usuario, ver §7).
+- [ ] Recorrí el orden de lectura del §11 (al menos 1–6).
+- [ ] Entiendo que las fases 1–4 están COMPLETAS y que la siguiente fase la define el usuario en su
+      siguiente mensaje. Punto de partida previsto de la Fase 5: implementar el agente funcional que
+      ejecute `FASE4-RAZONAMIENTO/` (validación previa con `10_PRUEBAS_RAZONAMIENTO.md`); entre
+      tanto, ADJ ya puede operarse manualmente con los recursos raíz de sesión (§5/§10).
+- [ ] Entiendo el modo de trabajo del §8: sin commits directos (excepciones ya consumidas);
+      entrego archivos/patch/zip y el usuario aplica.
 - [ ] Respondo en español y uso la zona horaria de Ecuador para fechas relativas.
 
-*Documento redactado por el agente original al cerrar su participación. Cualquier cifra citada aquí
-está verificada contra los archivos del repositorio en la fecha indicada.*
+*Documento redactado por el agente original al cerrar su participación y actualizado al completar la
+Fase 4. Cualquier cifra citada aquí está verificada contra los archivos del repositorio en la fecha
+indicada.*
