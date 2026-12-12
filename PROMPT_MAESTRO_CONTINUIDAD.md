@@ -135,7 +135,7 @@ produce la estructura de conocimiento y los criterios de razonamiento que lo fun
 ADJ/
 ├── README.md                          ← descripción maestra del corpus y estado por fase
 ├── PROMPT_MAESTRO_CONTINUIDAD.md      ← este archivo
-├── 10_GUIA_REDACCION.md               ← puntero a la versión canónica (FASE3-EVOLUCION/10) 
+├── 10_GUIA_REDACCION.md               ← puntero a la versión canónica (FASE3-EVOLUCION/10)
 ├── INVENTARIO/                         ← inventario_general.csv (+ .md), materias_identificadas.md,
 │                                         duplicados_y_versiones.md, documentos_pendientes.md
 ├── AUTOS_RESOLUTIVOS/                  ← AUTO-000001.md … AUTO-001099.md (texto íntegro + frontmatter)
@@ -182,8 +182,8 @@ Nunca usar fechas de Drive/Windows como fecha de redacción (ver regla §3.2).
 ## 7. Estado de versiones del repositorio (a esta fecha)
 
 - **Commit inicial** `74f3a4b` y **«Primera_organización»** `77c0a4b` — subidos por el usuario:
-  corpus completo + Fases 1–2 (+3717 líneas añ… 371 727 líneas añadidas: los 1099 autos, las 1099
-  tarjetas de análisis, 855 expedientes, metadatos, inventario, documentación).
+  corpus completo + Fases 1–2 (371 727 líneas añadidas en total: los 1099 autos, las 1099 tarjetas
+  de análisis, 855 expedientes, metadatos, inventario y documentación).
 - **15 commits del agente** (2026-12-12, 20:30–21:21 UTC) — FASE3-EVOLUCION completa: entregables
   00–10, CARACTERIZACION 11–17, evidencias CSV (ambas carpetas EVIDENCIA/), guía de redacción v1.1
   (copia raíz convertida en puntero), README raíz y de FASE3 actualizados, resumen ejecutivo con
