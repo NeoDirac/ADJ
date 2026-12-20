@@ -1,6 +1,9 @@
 # 10 — GUÍA PRÁCTICA DE REDACCIÓN para el agente de nuevos autos resolutivos
 
-**Versión 1.1 (2026-12-13; se añade la capa F3-A de caracterización de casos, §I).** Destinatario: agente que redactará autos resolutivos de la Unidad Judicial de Familia,
+**Versión 1.2 (2026-12-17; se añade §J — formato final del DOCX (Satje) y fidelidad literal al maestro —
+se corrigen §C-M2 y §D conforme a los maestros abiertos en la auditoría del primer lote; ver
+`FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md`. Base previa: v1.1, 2026-12-13, capa F3-A §I.)**
+Destinatario: agente que redactará autos resolutivos de la Unidad Judicial de Familia,
 Mujer, Niñez y Adolescencia (cantón Ibarra, jueza Beatriz B.) a partir de los datos que proporcione la usuaria.
 Base: análisis de los 1.099 autos del repositorio ADJ-CORPUS (Fase 3). Los modelos a reproducir son los consolidados
 entre mediados de 2025 y 2026 (§9). Antes de redactar, leer el ejemplar maestro citado en cada tipo.
@@ -14,13 +17,16 @@ entre mediados de 2025 y 2026 (§9). Antes de redactar, leer el ejemplar maestro
 2. **Nunca usar los patrones obsoletos** de `08_PATRONES_OBSOLETOS.md` (resumen: Nota sin «Sentencias» —ya corregido—,
    «menores de edad» como designación, «Unidad Judicial **de la** Familia», «048-13-**SCS**-CC», «PRIMERO.-», CPC,
    «hij@s», typo «REUSMEN», «en donde»).
-3. **Siempre cerrar con el trío obligatorio**: parte dispositiva → «RESUMEN DE FÁCIL COMPRESIÓN» → «Nota: … 06-2023 …
-   Satje…» (fórmula §9.1.7).
+3. **Siempre cerrar con el trío obligatorio**: parte dispositiva → «RESUMEN …» → «Nota: … 06-2023 …
+   Satje…» (fórmula §9.1.7). Excepción: géneros sin maestro documentado — consultar a la jueza (§J.5).
 4. **Fidelidad a los datos de la usuaria**: nombres en MAYÚSCULAS, cédulas, fechas y montos exactos; montos en doble
-   formato «(USD. 142.14) CIENTO CUARENTA Y DOS CON 14/100…»; ninguna cifra se inventa: si falta un dato, dejar el
-   marcador `{DATO_FALTANTE}` y avisar.
+   formato «(USD. 142.14) CIENTO CUARENTA Y DOS CON 14/100…» donde el maestro lo use (§J.4); ninguna cifra se inventa:
+   si falta un dato, dejar el marcador `{DATO_FALTANTE}` y avisar.
 5. **Distinguir práctica de redacción de norma legal.** Esta guía reproduce hábitos del despacho; la vigencia de cada
    norma citada debe verificarse contra la ley vigente antes de firmar; la decisión jurídica final es de la jueza.
+6. **El maestro abierto manda sobre esta guía.** Ante cualquier discrepancia de estructura, grafía o fórmula entre lo
+   que dice esta guía y el texto del maestro utilizado, prevalece el maestro (§J.2). Las generalizaciones de la guía
+   son promedios del corpus, no plantillas.
 
 ## B. Árbol de decisión (qué modelo usar con los datos proporcionados)
 
@@ -45,7 +51,7 @@ entre mediados de 2025 y 2026 (§9). Antes de redactar, leer el ejemplar maestro
 │   ├─ Apremio directo / embargo sueldo ─────────────► M6-variante embargo [AUTO-000026]
 ├─ Divorcio
 │   ├─ Por causal 110.3/110.9 ── con hijos dependientes (HD) ──► D1 [AUTO-000099]
-│   │                     └── sin hijos (SHD) / no comparece (NCD) ─► D2 [AUTO-000121]
+│   │                     └── sin hijos (SHD) / no comparece (NCD) ─► D2 [AUTO-000121, AUTO-000136]
 │   ├─ Mutuo consentimiento ── con hijos ─► D3 [AUTO-000072]  └─ sin hijos ─► D3-breve
 │   └─ Allanamiento explícito ────────────► D1 con bloque CUARTO de allanamiento (COGEP 241/242/244)
 ├─ Régimen de visitas (acuerdo) ──────────────────────► V1 [AUTO-000242]
@@ -55,7 +61,8 @@ entre mediados de 2025 y 2026 (§9). Antes de redactar, leer el ejemplar maestro
 ├─ Tenencia / recuperación de menor [AUTO-000607]
 ├─ Unión de hecho (viva / post mortem) [AUTO-000233, AUTO-000723]
 ├─ Autorización venta de bienes de menores [AUTO-001003] · Inventario/partición [AUTO-000549]
-├─ Acogimiento institucional [AUTO-000126] · Desistimiento [AUTO-000153]
+├─ Acogimiento institucional [AUTO-000126] · Desistimiento [verificar maestro — el puntero
+│   histórico a AUTO-000153 corresponde a archivo de investigación previa; a corregir con la usuaria]
 └─ Otra materia ──► buscar en INVENTARIO/inventario_general.csv por materia (columna materia_confirmada_f2)
                      y elegir el ejemplar más reciente (anio_redaccion_f3) como maestro.
 ```
@@ -94,13 +101,21 @@ ejemplares con `confianza_f3` alta y de carpetas 2025-H2/2026.
 7. **QUINTA: RESOLUCIÓN:** «ACEPTAR EL ACUERDO…» + Innumerado 16 (subsidios) + Innumerado 15 (indexación enero) + pago
    «los 5 primeros días de cada mes» + «Copia de este auto resolutivo remítase a la Señora Pagadora… código SUPA…
    indexación anual y la doble pensión alimenticia en los meses de SEPTIEMBRE y DICIEMBRE de cada año.»
-8. «. - NOTIFIQUESE Y CUMPLASE.» → **RESUMEN DE FACIL COMPRENSION** → **Nota** estándar.
+8. «. - NOTIFIQUESE Y CUMPLASE.» → **RESUMEN DE FACIL COMPRENSIÓN** → **Nota** estándar.
 
 ### M2 — Fijación SIN acuerdo (maestro AUTO-000089)
 
-Igual que M1, pero en TERCERA/CUARTA: se deja constancia de la incomparecencia (NCD/NCA), se valora la prueba de ingresos
-(confidenciales/IETRI/Iess), se hace el cálculo de tabla y **QUINTA** fija la pensión de oficio: «RESUELVO… fijar como
-pensión alimenticia… la cantidad de (USD {MONTO})…», con advertencia de retención judicial.
+**Nota (v1.2, verificada contra los maestros):** los maestros reales de M2 (AUTO-000089, 2025-05; AUTO-000014) usan el
+esqueleto **«PRIMERO: COMPETENCIA.- → SEGUNDO: VALIDEZ PROCESAL.- → TERCERO: SANEAMIENTO DEL PROCESO.- → CUARTO: LA ACCIÓN
+Y LAS EXCEPCIONES.- → QUINTO: LAS PRETENSIONES… → SEXTO: LA ACTIVIDAD PROCESAL PROBATORIA… → SÉPTIMO: DE LA PENSION
+ALIMENTICIA. -»** (masculino, con COMPETENCIA primero; numeración con «PRIMERO:» o «PRIMERO.-» según antigüedad). La
+descripción «igual que M1» que sigue se refiere al **contenido** de los bloques, no al orden ni al género de la
+numeración. Prevalece siempre el maestro abierto.
+
+Igual que M1 en contenido, pero en el bloque de incomparecencia/valoración: se deja constancia de la incomparecencia
+(NCD/NCA), se valora la prueba de ingresos (confidenciales/IETRI/Iess), se hace el cálculo de tabla y el bloque final
+fija la pensión de oficio: «RESUELVO… fijar como pensión alimenticia… la cantidad de (USD {MONTO})…», con advertencia de
+retención judicial.
 
 ### M6 — Fórmula de pago / revisión de apremio art. 137 (maestro AUTO-000042)
 
@@ -155,13 +170,14 @@ COGEP 334/335; A1: I/II/III con COIP 586/587 transcritos, bloque 2.13 de medidas
 | «NNA» (solo modelo archivo, tras «niños, niñas y adolescentes» si se define) | «NNA» sin haberlo desarrollado antes |
 | «niña/niño {NOMBRE}» (visitas) | «hij@s» |
 | «cónyuges», «vínculo matrimonial», «disuelto el vínculo matrimonial» | «consortes» |
-| «(USD. 142.14) CIENTO CUARENTA…» | cifras solo en dígitos |
+| «(USD. 142.14) CIENTO CUARENTA…» (donde el maestro lo use) | cifras solo en dígitos |
 | «desde la fecha de presentación de la demanda, esto es desde el {FECHA}» | fechas ambiguas |
-| «Unidad Judicial de Familia, Mujer, Niñez y Adolescencia (y Adolescentes Infractores) con sede en el cantón Ibarra» | «Unidad Judicial de la Familia…» |
-| «RESUMEN DE FÁCIL COMPRESIÓN», «NOTIFÍQUESE Y CÚMPLASE» (según familia) | «REUSMEN», «FACIL COMPRENSION» (y en modelo minimalista: cierre sin tildes) |
+| «Unidad judicial de Familia, Mujer, Niñez y Adolescencia (y Adolescentes Infractores) con sede en el cantón Ibarra» | «Unidad Judicial de la Familia…» |
+| RESUMEN y cierre con la grafía LITERAL del maestro de la familia (inventario en `FASE4-RAZONAMIENTO/11` §6; el corpus no tiene grafía única) | «REUSMEN»; grafías no observadas en ningún maestro (p. ej. «FACIL COMPRENSION» todo sin tildes); «corregir» la grafía del maestro |
 | «048-13-SCN-CC» | «048-13-SCS-CC» |
 | «en adelante COGEP» tras la primera cita completa | «COGEP» desde el inicio |
 | «donde» | «en donde» |
+| Separador decimal de los maestros: punto («USD. 698.02») | coma decimal («USD. 1.477,82») |
 
 ## E. Fundamentos por tipo (cheat sheet de citas — verificar vigencia)
 
@@ -188,7 +204,7 @@ COGEP 334/335; A1: I/II/III con COIP 586/587 transcritos, bloque 2.13 de medidas
 4. **Recalcular** el bloque de tabla (nivel/porcentaje/operación) con los ingresos reales y verificar que el acuerdo cumpla
    el mínimo; recalcular los cuadros de fórmula de pago (sumas correctas).
 5. **Redactar el RESUMEN** repitiendo lo dispositivo en llano y la **Nota** con la fórmula única vigente.
-6. **Pasar la lista de verificación** (§G) y reportar a la usuaria los campos {DATO_FALTANTE} y cualquier contradicción.
+6. **Pasar la lista de verificación** (§G y §J) y reportar a la usuaria los campos {DATO_FALTANTE} y cualquier contradicción.
 
 ## G. Lista de verificación final (10 puntos)
 
@@ -196,12 +212,12 @@ COGEP 334/335; A1: I/II/III con COIP 586/587 transcritos, bloque 2.13 de medidas
 2. ¿La apertura VISTOS lleva la fórmula de la plantilla (asumo/avoco/reintegrada + Acción de Personal 1726-DNTH-2021-JT)?
 3. ¿Numeración y puntuación de considerandos según la familia («PRIMERA:…», «PRIMERO:…», «PRIMERO.-» en divorcio)?
 4. ¿Los NNA aparecen por nombre y edad, nunca como «menores de edad»?
-5. ¿Montos en doble formato y cálculos aritméticos reproducidos y verificados?
+5. ¿Montos en doble formato y cálculos aritméticos reproducidos y verificados (doble formato solo donde el maestro lo usa)?
 6. ¿Sentencia de tablas citada como 048-13-SCN-CC (+ MIESS-2023-008) y no «SCS-CC»?
 7. ¿COGEP citado completo la primera vez + «en adelante COGEP»?
-8. ¿Cierre y RESUMEN con las grafías de la familia (y sin el typo «REUSMEN»)?
+8. ¿Cierre y RESUMEN con las grafías LITERALES del maestro de la familia (y sin el typo «REUSMEN»)?
 9. ¿Nota final única, con la fórmula vigente y **sin** la palabra «Sentencias»?
-10. ¿Ningún dato inventado y ningún marcador {DATO_FALTANTE} sin reportar?
+10. ¿Ningún dato inventado, ningún marcador {DATO_FALTANTE} sin reportar y ningún párrafo duplicado?
 
 ## H. Limitaciones y mantenimiento
 
@@ -228,3 +244,31 @@ precedentes de la misma carpeta:
 
 Regla añadida a §A.1: la composición de bloques es **intra-familia** y siempre se parte de UN maestro;
 la propuesta debe indicar nivel de equivalencia, maestro usado y bloques incorporados con su fuente.
+
+## J. Formato final del DOCX (Satje) y fidelidad literal al maestro
+
+**Añadido en v1.2 a partir del feedback de la usuaria y de la auditoría del primer lote operativo**
+(detalle y evidencia en `FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md`).
+
+1. **Sin membrete.** El encabezado institucional, la fecha y los datos de la unidad los agrega el
+   sistema Satje al momento de cargar el auto: el DOCX entregado inicia directamente en «VISTOS»,
+   como los maestros del corpus. Nada de fecha, firma ni línea de secretaría por fuera del texto del
+   maestro (la línea «Actúe en esta causa la DRA. …» de divorcio/tutor sí va, porque es parte del
+   texto del maestro).
+2. **Grafías literales.** El rótulo del RESUMEN y el cierre se copian con la grafía EXACTA del
+   maestro utilizado (ver inventario en `FASE4-RAZONAMIENTO/11` §6: FÁCIL/FACIL y
+   COMPRENSIÓN/COMPRESIÓN varían por maestro). No se uniforman entre familias ni se «corrigen».
+3. **Sin duplicaciones.** Tras sustituir variables, revisar que no queden párrafos repetidos ni dos
+   versiones de la misma introducción (error observado en 4 extinciones del lote 2026-12-16). La
+   fórmula de apertura del maestro se copia íntegra; no se combina con la de otro maestro salvo
+   composición intra-familia declarada en el informe de entrega.
+4. **Montos.** Doble formato «(USD. 142.14) CIENTO CUARENTA Y DOS CON 14/100…» solo donde el maestro
+   de la familia lo usa; si se añade donde el maestro usa formato simple, declararlo como adaptación.
+   Separador decimal de los maestros: punto («USD. 698.02»).
+5. **El acta manda sobre el maestro.** Si el acta de la audiencia registra la resolución oral
+   (cuotas, fechas, montos, «HÁGASE CONOCER A…»), el borrador debe reflejarla tal cual.
+6. **Géneros sin maestro documentado** (p. ej. archivo por inactividad, retiro de demanda): no se
+   redacta sin antes preguntar a la jueza cuál es su práctica (nivel D del protocolo `04`). El
+   género archivo documentado (A1) usa «I. Antecedentes / II. Análisis Jurídico / III. Decisión» +
+   RESUMEN + Nota + cierre «NOTIFÍQUESE y CÚMPLASE».
+7. **Nombres completos** de partes, secretaría y testigos — nunca abreviados.
