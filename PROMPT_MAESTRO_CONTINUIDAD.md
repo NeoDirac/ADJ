@@ -12,8 +12,9 @@
 > «checa este repo, continuaremos el proyecto con lo que te diré a continuación».
 > (5) Respeta las reglas del §3 sin excepción.
 >
-> Última actualización: 2026-12-13 (zona Ecuador, UTC-5), tras completar la Fase 4. Idioma de
-> trabajo: **español**.
+> Última actualización: 2026-12-17 (zona Ecuador, UTC-5; §8.6 registra la autorización de commits
+> operativos concedida por la usuaria). Revisión mayor previa: 2026-12-13, tras completar la Fase 4.
+> Idioma de trabajo: **español**.
 
 ---
 
@@ -157,6 +158,13 @@ Producto: `FASE4-RAZONAMIENTO/` — 11 documentos + plantilla de registro:
 **No se construyó el agente funcional, ni código, ni automatizaciones, ni interfaz** —
 deliberadamente: esa es la Fase 5.
 
+### Primer lote operativo (2026-12-16, registrado en `FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md`)
+Primera operación real de ADJ en Z.ai: 16 autos borradores desde 84 fotografías, presentados por la
+jueza. La auditoría post-entrega (feedback de la jueza + comparación contra maestros y
+transcripciones) produjo el checklist anti-deriva, el inventario de grafías literales por maestro y
+las reglas de formato Satje incorporadas a `PROTOCOLO_DE_ENTREGA.md` v1.1 y `10_GUIA_REDACCION.md`
+v1.2 (§J).
+
 ## 5. Mapa del repositorio
 
 ```text
@@ -177,6 +185,7 @@ ADJ/
 │   └── CARACTERIZACION/                ← F3-A: 11_CATALOGO_VARIABLES … 17_GUIA_CARACTERIZACION + README + EVIDENCIA/
 ├── FASE4-RAZONAMIENTO/                 ← FASE 4: README + 01_ARQUITECTURA + protocolos 02–09
 │                                         + 10_PRUEBAS_RAZONAMIENTO + REGISTRO_CASOS.md
+│                                         + 11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md (lote 2026-12-16)
 ├── EXPEDIENTES/<número de proceso>/    ← 855 carpetas: expediente.md + documentos_relacionados.md
 ├── METADATOS/                          ← documentos.json, documentos_completos.json, expedientes.json,
 │                                         relaciones.json, drive_fechas.json
@@ -230,6 +239,10 @@ Nunca usar fechas de Drive/Windows como fecha de redacción (ver regla §3.2).
 - **`FASE4-RAZONAMIENTO/` se entregó por ZIP al usuario** (modo de trabajo del §8) y la incorpora
   él mismo: si al leer esto la carpeta no constara en el árbol, pedir al usuario su incorporación
   antes de operar la Fase 5 (los recursos raíz la referencian).
+- **Commits del primer lote operativo (2026-12-17)** — bajo la autorización del §8.6:
+  `FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md` (nuevo),
+  `PROTOCOLO_DE_ENTREGA.md` v1.1, `FASE3-EVOLUCION/10_GUIA_REDACCION.md` v1.2 (§J) y este archivo
+  (§4 lote operativo + §8.6).
 
 ## 8. MODO DE TRABAJO CON EL USUARIO DESDE AHORA (REGLA CRÍTICA)
 
@@ -248,15 +261,21 @@ A partir del cierre de F3-A, y por decisión del usuario:
    `PROMPT_MAESTRO_CONTINUIDAD.md` original (cierre de F3-A) y los recursos operativos de la Fase 4
    de la raíz (los 4 archivos Z.ai + README + continuidad actualizados, §7). Toda otra excepción
    requiere autorización expresa nueva del usuario.
-6. Los ZIP que el agente entregue en `download/` de su sandbox **no** son respaldo canónico: el
-   repo manda.
+6. **Excepción vigente (2026-12-17):** la usuaria autorizó expresamente al agente ADJ en Z.ai a
+   hacer commits directos para actualizar los recursos operativos y documentar el aprendizaje del
+   trabajo («eres libre de actualizar el repo para que el trabajo mejore», mensaje del 2026-12-17).
+   Alcance autorizado: protocolos de la raíz, guía de redacción, lecciones y recursos operativos de
+   `FASE4-RAZONAMIENTO/` y actualización de este archivo de continuidad. **Sigue prohibido** modificar
+   el corpus histórico (AUTOS_RESOLUTIVOS, ANALISIS, EXPEDIENTES, METADATOS, INVENTARIO, REVISION,
+   DOCUMENTACION, matrices y evidencias de F3/F3-A) sin autorización específica de la usuaria.
 
 ## 9. Lo que existe y lo que NO existe (no confundir)
 
 **Existe (completo):** corpus digitalizado (F1), análisis documental y datación (F2/F2.1),
 evolución histórica y caracterización con matrices y precedentes (F3/F3-A), **sistema de
 razonamiento documental de Fase 4** (`FASE4-RAZONAMIENTO/`) y **recursos operativos para sesiones
-de agente de IA** (raíz: `PROMPT_MAESTRO_ADJ_ZAI.md` + 3 protocolos).
+de agente de IA** (raíz: `PROMPT_MAESTRO_ADJ_ZAI.md` + 3 protocolos). Además: **experiencia del
+primer lote operativo** registrada en `FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md`.
 
 **NO existe todavía:** el agente funcional ADJ (software), código, automatizaciones, interfaz, o
 colección ejecutable de prompts. Nada de eso fue construido y así se acordó: la Fase 5 es la
@@ -279,10 +298,12 @@ Para redactar un auto nuevo, el flujo previsto (documentado y ahora operacionali
    sobre `15_CRITERIOS_COMPARACION.md`).
 4. **Adaptación:** plan por bloques con el mapa de efectos `13` y composición intra-familia
    (`FASE4-RAZONAMIENTO/05`); casos raros con `16_CASOS_SIN_EQUIVALENCIA.md`.
-5. **Redacción:** sobre el maestro abierto, con `10_GUIA_REDACCION.md` (v1.1) + `09_PRACTICAS_ACTUALES.md`
-   y lo que NO reproducir: `08_PATRONES_OBSOLETOS.md` (`FASE4-RAZONAMIENTO/06`).
-6. **Verificación y entrega:** 12 ítems + bloqueante/advertencia (`FASE4-RAZONAMIENTO/07`),
-   fundamentos a verificar (`08`) y DOCX/ZIP + informe (`PROTOCOLO_DE_ENTREGA.md`).
+5. **Redacción:** sobre el maestro abierto, con `10_GUIA_REDACCION.md` (v1.2) + `09_PRACTICAS_ACTUALES.md`
+   y lo que NO reproducir: `08_PATRONES_OBSOLETOS.md` (`FASE4-RAZONAMIENTO/06`); formato final DOCX y
+   fidelidad literal del maestro: `10_GUIA_REDACCION.md` §J + `FASE4-RAZONAMIENTO/11` (lecciones).
+6. **Verificación y entrega:** 12 ítems + bloqueante/advertencia (`FASE4-RAZONAMIENTO/07`) + checklist
+   anti-deriva (`FASE4-RAZONAMIENTO/11` §7), fundamentos a verificar (`08`) y DOCX/ZIP + informe
+   (`PROTOCOLO_DE_ENTREGA.md` v1.1).
 7. **Aprendizaje controlado:** registro y propuestas (`FASE4-RAZONAMIENTO/09` + `REGISTRO_CASOS.md`).
 
 ## 11. Orden de lectura recomendado para el agente sucesor
@@ -290,13 +311,14 @@ Para redactar un auto nuevo, el flujo previsto (documentado y ahora operacionali
 1. `README.md` (raíz) — panorama y estado por fase.
 2. Este archivo (completo).
 3. `FASE3-EVOLUCION/00_RESUMEN_EJECUTIVO.md` — hallazgos y conclusión operacional.
-4. `FASE3-EVOLUCION/10_GUIA_REDACCION.md` — guía de redacción v1.1.
+4. `FASE3-EVOLUCION/10_GUIA_REDACCION.md` — guía de redacción v1.2 (incluye §J, formato Satje).
 5. `FASE3-EVOLUCION/CARACTERIZACION/README.md` → `11` → `12` → `13` → `14` → `15` → `16` → `17`.
 6. `FASE4-RAZONAMIENTO/README.md` → `01_ARQUITECTURA_RAZONAMIENTO.md` → protocolos `02`–`09`
    (si la tarea es operar el asistente, añadir los recursos raíz:
    `PROMPT_MAESTRO_ADJ_ZAI.md` y sus tres protocolos).
-7. `DOCUMENTACION/estructura_del_corpus.md` y `convenciones_de_nombres.md`.
-8. Consulta puntual de datos: `INVENTARIO/inventario_general.csv`, índices de `ANALISIS/`, CSV de
+7. `FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md` — lecciones del primer lote real.
+8. `DOCUMENTACION/estructura_del_corpus.md` y `convenciones_de_nombres.md`.
+9. Consulta puntual de datos: `INVENTARIO/inventario_general.csv`, índices de `ANALISIS/`, CSV de
    ambas carpetas `EVIDENCIA/`.
 
 ## 12. Checklist del agente sucesor
@@ -304,15 +326,16 @@ Para redactar un auto nuevo, el flujo previsto (documentado y ahora operacionali
 - [ ] Leí este archivo completo y las reglas del §3.
 - [ ] Verifiqué el estado del repo (`git log --oneline`; el árbol coincide con §5/§7; `FASE4-RAZONAMIENTO/`
       está incorporada — si no, pedirla al usuario, ver §7).
-- [ ] Recorrí el orden de lectura del §11 (al menos 1–6).
+- [ ] Recorrí el orden de lectura del §11 (al menos 1–7).
 - [ ] Entiendo que las fases 1–4 están COMPLETAS y que la siguiente fase la define el usuario en su
       siguiente mensaje. Punto de partida previsto de la Fase 5: implementar el agente funcional que
       ejecute `FASE4-RAZONAMIENTO/` (validación previa con `10_PRUEBAS_RAZONAMIENTO.md`); entre
       tanto, ADJ ya puede operarse manualmente con los recursos raíz de sesión (§5/§10).
-- [ ] Entiendo el modo de trabajo del §8: sin commits directos (excepciones ya consumidas);
-      entrego archivos/patch/zip y el usuario aplica.
+- [ ] Entiendo el modo de trabajo del §8: sin commits directos, salvo la excepción vigente del §8.6
+      (recursos operativos, con el corpus histórico intocable); fuera de ese alcance, entrego
+      archivos/patch/zip y el usuario aplica.
 - [ ] Respondo en español y uso la zona horaria de Ecuador para fechas relativas.
 
 *Documento redactado por el agente original al cerrar su participación y actualizado al completar la
-Fase 4. Cualquier cifra citada aquí está verificada contra los archivos del repositorio en la fecha
-indicada.*
+Fase 4 y al registrar el primer lote operativo (2026-12-17). Cualquier cifra citada aquí está
+verificada contra los archivos del repositorio en la fecha indicada.*
