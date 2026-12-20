@@ -1,9 +1,14 @@
 # PROTOCOLO DE ENTREGA — AGENTE ADJ EN Z.ai
 
-**Versión 1.0 (2026-12-13).** Criterios para generar, revisar y entregar los documentos finales (DOCX)
+**Versión 1.1 (2026-12-17).** Criterios para generar, revisar y entregar los documentos finales (DOCX)
 dentro de un ZIP, con su informe. Compuerta 3 del flujo (`PROTOCOLO_DE_TRABAJO_POR_EXPEDIENTE.md` §8).
 El paquete final contiene **únicamente los DOCX**; las explicaciones, advertencias y registro van en el
 mensaje de entrega (chat), no dentro del ZIP.
+
+**Novedades v1.1** (lecciones del primer lote operativo, 16 causas del 2026-12-16 — ver
+`FASE4-RAZONAMIENTO/11_LECCIONES_OPERATIVAS_LOTE1_2026-12.md`): sin membrete (Satje lo agrega al cargar),
+grafías literales del maestro para RESUMEN y cierre, control anti-duplicación de párrafos y reflejo de la
+fórmula oral del acta de audiencia.
 
 ---
 
@@ -21,12 +26,14 @@ formato del documento:
 
 | Aspecto | Estándar |
 |---|---|
-| Estructura | Reproducir la del borrador: encabezado/membretes si el despacho los usa en el maestro → VISTOS → considerandos numerados → parte resolutiva → cierre → RESUMEN DE FÁCIL COMPRENSIÓN → Nota |
+| Estructura | **Sin membrete ni encabezado institucional** (Satje los agrega al cargar el auto), sin fecha, sin firma y sin línea de secretaría, salvo que la plantilla del maestro la traiga dentro de su propio texto: el DOCX inicia directamente en «VISTOS» → considerandos numerados → parte resolutiva → cierre → RESUMEN → Nota, según la familia del maestro |
+| Grafías literales | El rótulo del RESUMEN y el cierre se copian con la grafía EXACTA del maestro utilizado (el corpus no tiene grafía única; inventario en `FASE4-RAZONAMIENTO/11` §6). No se uniforman ni «corrigen» |
 | Tipografía | Serif tipo Times/Vera Serif, tamaño 12 pt, interlineado 1–1,5; títulos de bloque en el mismo cuerpo, sin adornos |
 | Nombres | MAYÚSCULAS exactas de la ficha; cédulas y montos con su formato literal |
-| Montos | Doble formato «(USD. 142.14) CIENTO CUARENTA Y DOS CON 14/100…» |
-| Numeración | La de la familia del maestro (femenina fijación 2026 / masculina divorcio-apremio) |
+| Montos | Doble formato «(USD. 142.14) CIENTO CUARENTA Y DOS CON 14/100…» **donde el maestro de la familia lo usa**; si se añade en una familia cuyo maestro usa formato simple, declararlo como adaptación en el informe |
+| Numeración | La de la familia del maestro (el maestro abierto manda sobre las generalizaciones de la guía) |
 | Cierre y Nota | Grafías de la familia; Nota con la fórmula vigente (CNJ 06-2023 + Satje, sin «Sentencias») |
+| Párrafos | Sin duplicaciones: tras sustituir variables, verificar que no queden párrafos repetidos ni versiones duplicadas de la introducción (error observado en el lote del 2026-12-16) |
 | Marcadores | Los `{DATO_FALTANTE}` se dejan visibles tal cual (señalados también en el informe) — nunca se ocultan ni rellenan |
 | Archivos vacíos o sin sentido | Prohibidos: no se entrega un DOCX sin su auto completo |
 
@@ -45,6 +52,9 @@ Antes de empaquetar (siempre, aunque E8 ya pasó):
 2. Comprobar que ningún dato del maestro original (nombres/montos/fechas del caso histórico) quedó
    colado (07 §3.6).
 3. Comprobar que cada {DATO_FALTANTE} del informe aparece en el DOCX y viceversa.
+4. Comprobar que el DOCX **no** contiene membrete/encabezado/fecha/firma añadidos, que no hay
+   párrafos duplicados, y que —cuando el acta de audiencia registra la fórmula oral (cuotas, fechas,
+   montos, «HÁGASE CONOCER A…»)— el borrador la refleja: **el acta manda sobre el maestro**.
 
 ## 4. El paquete (ZIP)
 
